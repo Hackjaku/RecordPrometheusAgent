@@ -87,4 +87,12 @@ public sealed class QnapDeviceConfig {
 
     [ConfigurationKeyName("expected_disks")]
     public List<int> ExpectedDisks { get; set; } = new();
+    [ConfigurationKeyName("expected_raid_count")]
+    public int? ExpectedRaidCount { get; set; }
+
+    [ConfigurationKeyName("expected_pool_count")]
+    public int? ExpectedPoolCount { get; set; }
+
+    [ConfigurationKeyName("expected_volume_count")]
+    public int? ExpectedVolumeCount { get; set; }
 }

@@ -39,11 +39,17 @@
       "timeout_ms": 3000,
       "devices": [
         {
-            "name": "TEST-PROM",
-            "host": "NAS_IP",
-            "port": 161,
-            "community": "YOUR_COMMUNITY",
-            "expected_disks": [1, 2]
+          "name": "TEST-PROM",
+          "host": "192.168.10.110",
+          "port": 161,
+          "community": "prometheus",
+          "expected_disks": [
+            1,
+            2
+          ],
+          "expected_raid_count": 0,
+          "expected_pool_count": 0,
+          "expected_volume_count": 0
         }
       ]
     }

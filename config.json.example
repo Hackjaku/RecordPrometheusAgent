@@ -32,6 +32,20 @@
     "cpu": {
       "enabled": true,
       "interval_seconds": 5
+    },
+    "qnap": {
+      "enabled": true,
+      "interval_seconds": 60,
+      "timeout_ms": 3000,
+      "devices": [
+        {
+            "name": "TEST-PROM",
+            "host": "NAS_IP",
+            "port": 161,
+            "community": "YOUR_COMMUNITY",
+            "expected_disks": [1, 2]
+        }
+      ]
     }
   }
 }

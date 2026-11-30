@@ -15,6 +15,7 @@ var configuration = new ConfigurationBuilder()
 var agentConfig = configuration.Get<AgentConfig>()
     ?? throw new InvalidOperationException("Invalid configuration");
 
+
 var server = new MetricServer(port: agentConfig.Prometheus.Port);
 server.Start();
 
@@ -50,6 +51,10 @@ if (
     )
 ) {
     monitors.Add(new CpuMonitor(agentConfig.Monitoring.Cpu));
+}
+
+if (agentConfig.Monitoring.Qnap.Enabled) {
+    monitors.Add(new QnapMonitor(agentConfig.Monitoring.Qnap));
 }
 
 foreach (var monitor in monitors) {

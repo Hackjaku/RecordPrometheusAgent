@@ -229,6 +229,93 @@ public static class MetricDefinitions {
                 }
             });
 
+    // MySQL - Connections
+
+    public static readonly Gauge MysqlThreadsRunning =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_threads_running",
+            "Number of MySQL threads actively executing.");
+
+    public static readonly Gauge MysqlMaxConnections =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_max_connections",
+            "Maximum permitted MySQL connections.");
+
+    public static readonly Gauge MysqlAbortedConnectsTotal =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_aborted_connects_total",
+            "Cumulative failed MySQL connection attempts.");
+
+
+    // MySQL - InnoDB buffer pool
+
+    public static readonly Gauge MysqlInnodbBufferPoolReadsTotal =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_innodb_buffer_pool_reads_total",
+            "Cumulative InnoDB reads requiring disk access.");
+
+    public static readonly Gauge MysqlInnodbBufferPoolReadRequestsTotal =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_innodb_buffer_pool_read_requests_total",
+            "Cumulative logical InnoDB read requests.");
+
+    public static readonly Gauge MysqlInnodbBufferPoolBytesData =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_innodb_buffer_pool_bytes_data",
+            "Bytes occupied by data in the InnoDB buffer pool.");
+
+    public static readonly Gauge MysqlInnodbBufferPoolSizeBytes =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_innodb_buffer_pool_size_bytes",
+            "Configured InnoDB buffer pool size in bytes.");
+
+
+    // MySQL - Lock contention
+
+    public static readonly Gauge MysqlInnodbRowLockWaitsTotal =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_innodb_row_lock_waits_total",
+            "Cumulative InnoDB row lock waits.");
+
+    public static readonly Gauge MysqlInnodbRowLockTimeMsTotal =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_innodb_row_lock_time_ms_total",
+            "Cumulative InnoDB row lock waiting time in milliseconds.");
+
+
+    // MySQL - Temporary tables
+
+    public static readonly Gauge MysqlCreatedTmpDiskTablesTotal =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_created_tmp_disk_tables_total",
+            "Cumulative internal temporary tables created on disk.");
+
+    public static readonly Gauge MysqlCreatedTmpTablesTotal =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_created_tmp_tables_total",
+            "Cumulative internal temporary tables created.");
+
+
+    // MySQL - Query configuration
+
+    public static readonly Gauge MysqlLongQueryTimeSeconds =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_long_query_time_seconds",
+            "Global MySQL slow query threshold in seconds.");
+
+
+    // MySQL - Network traffic
+
+    public static readonly Gauge MysqlBytesReceivedTotal =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_bytes_received_total",
+            "Cumulative bytes received by MySQL.");
+
+    public static readonly Gauge MysqlBytesSentTotal =
+        Prometheus.Metrics.CreateGauge(
+            "mysql_bytes_sent_total",
+            "Cumulative bytes sent by MySQL.");
+
     public sealed class QnapStorageMetrics {
         public Gauge Up { get; }
         public Gauge Count { get; }

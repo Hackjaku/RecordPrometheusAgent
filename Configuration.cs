@@ -19,6 +19,7 @@ public sealed class MonitoringConfig {
     public ProcessConfig Process { get; set; } = new();
     public CpuConfig Cpu { get; set; } = new();
     public QnapConfig Qnap { get; set; } = new();
+    public ApplicationConfig Applications { get; set; } = new();
 }
 
 public sealed class PingConfig {
@@ -95,4 +96,13 @@ public sealed class QnapDeviceConfig {
 
     [ConfigurationKeyName("expected_volume_count")]
     public int? ExpectedVolumeCount { get; set; }
+}
+
+public sealed class ApplicationConfig {
+    public bool Enabled { get; set; } = false;
+
+    [ConfigurationKeyName("interval_seconds")]
+    public int IntervalSeconds { get; set; } = 10;
+
+    public List<string> Targets { get; set; } = new();
 }

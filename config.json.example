@@ -52,6 +52,29 @@
           "expected_volume_count": 0
         }
       ]
+    },
+    "applications": {
+      "enabled": true,
+      "interval_seconds": 10,
+      "targets": [
+          "RecordNet_API.exe",
+          "IPAudioReceiver.exe",
+          "ArtemideAPI.exe",
+          "serverGPRS.exe",
+          "importIRI.exe",
+          "elaboraIRI.exe",
+          "serverGeoRev.exe",
+          "ServizioOmniLogServer.exe",
+          "AthenaAPI.exe",
+          "SERVER.exe",
+          "ServizioOLRCDAdmin.exe",
+          "ServizioOLRCDadmin.exe",
+          "ServizioOmniETSILIIP.exe",
+          "ServizioOmniConnettore.exe",
+          "demo32.exe",
+          "audio_receiver.exe",
+          "ServizioOmiLogConnectionManager.exe"
+      ]
     }
   }
 }

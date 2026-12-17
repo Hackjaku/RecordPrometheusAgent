@@ -375,4 +375,44 @@ public static class MetricDefinitions {
                 });
         }
     }
+
+    public static readonly Gauge ApplicationUp =
+    Prometheus.Metrics.CreateGauge(
+        "application_up",
+        "Whether the application is running.",
+        new GaugeConfiguration {
+            LabelNames = new[] { "application" }
+        });
+
+    public static readonly Gauge ApplicationInstanceCount =
+        Prometheus.Metrics.CreateGauge(
+            "application_instance_count",
+            "Number of running application instances.",
+            new GaugeConfiguration {
+                LabelNames = new[] { "application" }
+            });
+
+    public static readonly Gauge ApplicationMemory =
+        Prometheus.Metrics.CreateGauge(
+            "application_memory_bytes",
+            "Application working set memory in bytes.",
+            new GaugeConfiguration {
+                LabelNames = new[] { "application" }
+            });
+
+    public static readonly Gauge ApplicationCpuUsage =
+        Prometheus.Metrics.CreateGauge(
+            "application_cpu_usage_percent",
+            "Application CPU utilization as a percentage of total system CPU capacity.",
+            new GaugeConfiguration {
+                LabelNames = new[] { "application" }
+            });
+
+    public static readonly Gauge ApplicationUptime =
+        Prometheus.Metrics.CreateGauge(
+            "application_uptime_seconds",
+            "Application uptime in seconds.",
+            new GaugeConfiguration {
+                LabelNames = new[] { "application" }
+            });
 }

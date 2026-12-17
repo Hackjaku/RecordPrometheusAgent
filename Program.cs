@@ -57,6 +57,12 @@ if (agentConfig.Monitoring.Qnap.Enabled) {
     monitors.Add(new QnapMonitor(agentConfig.Monitoring.Qnap));
 }
 
+if (agentConfig.Monitoring.Applications.Enabled) {
+    monitors.Add(
+        new ApplicationMonitor(agentConfig.Monitoring.Applications)
+    );
+}
+
 foreach (var monitor in monitors) {
     monitor.Start(cts.Token);
 }

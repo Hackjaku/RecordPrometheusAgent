@@ -146,9 +146,9 @@ public sealed partial class QnapMonitor {
     }
 
     private static void PublishDiskMetrics(
-QnapDeviceConfig device,
-QnapDiskInfo disk
-) {
+        QnapDeviceConfig device,
+        QnapDiskInfo disk
+    ) {
         var labels = new[] {
         device.Name,
         device.Host,

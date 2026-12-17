@@ -11,3 +11,4 @@ Il formato e' basato su [Keep a Changelog](http://keepachangelog.com) aderendo a
 - Disk monitor
 - RAM monitor
 - Process monitor
+- Application monitor
